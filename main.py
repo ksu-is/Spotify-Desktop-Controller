@@ -78,6 +78,24 @@ def previous_song():
 root = tk.Tk()
 root.title("Spotify Desktop Controller")
 root.geometry("400x400")
+# Display current song information
+song_label = tk.Label(root, text="Song", font=("Menlo", 16))
+song_label.pack(pady=15)
+
+artist_label = tk.Label(root, text="Artist", font=("Menlo", 12))
+artist_label.pack(pady=5)
+
+def update_song():
+    playback = sp.current_user_playing_track()
+
+    if playback and playback["item"] and playback["currently_playing_type"] == "track":
+        song_label.config(text=playback["item"]["name"])
+        artist_label.config(text=playback["item"]["artists"][0]["name"])
+    else:
+        song_label.config(text="No song playing")
+        artist_label.config(text="")
+    root.after(2000, update_song)
+update_song()
 # Playback buttons
 tk.Button(root, text="Play", command=play_music).pack(pady=5)
 tk.Button(root, text="Pause", command=pause_music).pack(pady=5)
