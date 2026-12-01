@@ -1,4 +1,5 @@
 import spotipy
+import tkinter as tk
 from spotipy.oauth2 import SpotifyOAuth
 from dotenv import load_dotenv
 
@@ -57,19 +58,29 @@ def next_song():
 def previous_song():
     sp.previous_track()
     print("Returned to previous song")
-# Test playback controls
-while True:
-    command = input("Enter play, pause, next, previous or exit: ").lower()
+# # Test playback controls
+# while True:
+#     command = input("Enter play, pause, next, previous or exit: ").lower()
 
-    if command == "play":
-        play_music()
-    elif command == "pause":
-        pause_music()
-    elif command == "next":
-        next_song()
-    elif command == "previous":
-        previous_song()
-    elif command == "exit":
-        break
-    else:
-        print("Invalid command")
+#     if command == "play":
+#         play_music()
+#     elif command == "pause":
+#         pause_music()
+#     elif command == "next":
+#         next_song()
+#     elif command == "previous":
+#         previous_song()
+#     elif command == "exit":
+#         break
+#     else:
+#         print("Invalid command")
+# Graphical user interface
+root = tk.Tk()
+root.title("Spotify Desktop Controller")
+root.geometry("400x400")
+# Playback buttons
+tk.Button(root, text="Play", command=play_music).pack(pady=5)
+tk.Button(root, text="Pause", command=pause_music).pack(pady=5)
+tk.Button(root, text="Next", command=next_song).pack(pady=5)
+tk.Button(root, text="Previous", command=previous_song).pack(pady=5)
+root.mainloop()
