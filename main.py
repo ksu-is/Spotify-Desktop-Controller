@@ -34,3 +34,28 @@ def get_current_song():
 
 
 get_current_song()
+
+#  playback controls
+def play_music():
+    devices = sp.devices()["devices"]
+
+    if devices:
+        sp.start_playback(device_id=devices[0]["id"])
+        print("Music resumed")
+    else:
+        print("No Spotify device found")
+
+def pause_music():
+    sp.pause_playback()
+    print("Music paused")
+
+
+# Test playback controls
+command = input("Enter play or pause: ").lower()
+
+if command == "play":
+    play_music()
+elif command == "pause":
+    pause_music()
+else:
+    print("Invalid command")
