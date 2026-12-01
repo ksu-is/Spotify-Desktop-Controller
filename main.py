@@ -18,3 +18,19 @@ user = sp.current_user()
 
 print("Successfully connected to Spotify!")
 print("Logged in as:", user["display_name"])
+
+# Retrieve currently playing song
+def get_current_song():
+    playback = sp.current_user_playing_track()
+
+    if playback and playback["item"] and playback["currently_playing_type"] == "track":
+        song = playback["item"]["name"]
+        artist = playback["item"]["artists"][0]["name"]
+
+        print("Song:", song)
+        print("Artist:", artist)
+    else:
+        print("No song currently playing")
+
+
+get_current_song()
