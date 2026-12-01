@@ -49,13 +49,27 @@ def pause_music():
     sp.pause_playback()
     print("Music paused")
 
+def next_song():
+    sp.next_track()
+    print("Skipped to next song")
 
+
+def previous_song():
+    sp.previous_track()
+    print("Returned to previous song")
 # Test playback controls
-command = input("Enter play or pause: ").lower()
+while True:
+    command = input("Enter play, pause, next, previous or exit: ").lower()
 
-if command == "play":
-    play_music()
-elif command == "pause":
-    pause_music()
-else:
-    print("Invalid command")
+    if command == "play":
+        play_music()
+    elif command == "pause":
+        pause_music()
+    elif command == "next":
+        next_song()
+    elif command == "previous":
+        previous_song()
+    elif command == "exit":
+        break
+    else:
+        print("Invalid command")
