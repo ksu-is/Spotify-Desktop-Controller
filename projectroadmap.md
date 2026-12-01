@@ -20,11 +20,20 @@ I tested importing Spotipy and creating a Spotify client in Python. The test ran
 Source: https://github.com/spotipy-dev/spotipy
 
 ## Sprint 2 - Planned Tasks
+
 Assigned to: shaf1703 (Shafir Hossain)
 
-- [ ] Continue researching Spotipy and its functions
-- [ ] Set up and test Spotify API authentication
-- [ ] Begin working on playback controls
-- [ ] Explore options for the user interface
-- [ ] Document progress and any issues
+- [x] Continue researching Spotipy and its functions
+- [x] Set up and test Spotify API authentication
+- [x] Begin working on playback controls
+- [x] Explore options for the user interface
+- [x] Document progress and any issues
 
+
+## Sprint 2 - Progress
+
+I was able to connect to Spotify's API and get the playback
+functions working. I also used Tkinter to create a basic UI
+that displays the song and artist. I ran into an issue with
+Spotify not detecting an active device, which I fixed by
+retrieving the available devices.
